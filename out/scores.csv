@@ -1,9 +1,9 @@
 layout,desk_cost,phone_s_per_syl,phone_index,keys_per_syl,shift_or_longpress_pct,composite
 Taigi-TPS,8.058,1.202,100.0,3.22,0.0,100.0
 Wu Shou-Li (Taiwanese-dedicated),7.689,1.247,103.7,3.502,19.1,99.6
-Taigi Keyboard (Windows),8.22,1.29,107.2,3.517,20.5,104.6
+Taigi Keyboard (Windows),8.166,1.285,106.9,3.495,18.4,104.1
 Wu Shou-Li (Mandarin-extended),9.85,,,3.502,19.1,
-Taigi Keyboard (Android),,1.396,116.1,3.742,36.7,
+Taigi Keyboard (Android),,1.245,103.5,3.311,0.0,
 Layout A (Dachien-preserving),7.441,1.198,99.7,3.374,0.0,96.0
 Layout B (hand-split),4.258,1.022,85.0,3.374,0.0,68.9
 Layout C (structured hand-split),4.97,1.066,88.6,3.374,0.0,75.2

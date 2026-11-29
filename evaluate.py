@@ -114,10 +114,11 @@ if __name__ == '__main__':
         prop[m] = dict(prop[m], **opt.BC_TONES)
     json.dump(prop, open(OUT / 'layouts_proposed.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     ref = model.evaluate(layouts.TPS, allo=True, tps_ent=True)
-    and_lay, and_pos = layouts.android(False)
+    and_lay, and_pos = layouts.android()
+    and_lay = layouts.tk_auto(and_lay)   # Taigi Keyboard is scored with its auto-correct rules
     rows = [('Taigi-TPS', layouts.TPS, None, dict(allo=True, tps_ent=True)),
             ('Wu Shou-Li (Taiwanese-dedicated)', layouts.WSL, None, dict(allo=True, precomp=True)),
-            ('Taigi Keyboard (Windows)', layouts.TKW, None, dict(allo=True, precomp=True)),
+            ('Taigi Keyboard (Windows)', layouts.tk_auto(layouts.TKW), None, dict(allo=True, precomp=True)),
             ('Wu Shou-Li (Mandarin-extended)', layouts.WSL_HUA, 'desktop', dict(allo=True, precomp=True)),
             ('Taigi Keyboard (Android)', and_lay, and_pos, dict(allo=True, precomp=True, center=layouts.AND_CENTER)),
             ('Layout A (Dachien-preserving)', full(prop['A']), None, {}),

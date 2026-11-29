@@ -21,7 +21,7 @@ WSL_HUA=L({'ㄅ':'1','ㆠ':'1S','ㄆ':'q','ㄇ':'a','ㆬ':'aS','ㄉ':'2','ㄊ':'
 AND_CENTER=5.5
 AND_ROWS=[['ㆠ','ˋ','˪','ㆣ','ˊ','ˇ','˫','˙','ㆪ','ㆩ'],['ㄅ','ㄉ','ㄍ','ㄏ','ㄧ','ㄚ','ㄞ','ㄤ','ㆫ','ㆧ'],['ㄆ','ㄊ','ㄎ','ㄗ','ㄨ','ㄛ','ㄠ','ㆲ','ㆥ','ㆮ'],['ㄇ','ㄋ','ㄫ','ㄘ','ㄜ','ㆦ','ㄢ','ㆰ','；'],['ㄌ','ㆡ','ㄙ','？','ㆤ']]
 AND_LONG={'ㆴ':'ㄅ','ㆵ':'ㄉ','ㆻ':'ㄍ','ㆷ':'ㄏ','ㄐ':'ㄗ','ㆯ':'ㆮ','ㆬ':'ㄇ','ㄣ':'ㄋ','ㆭ':'ㄫ','ㄥ':'ㄫ','ㄑ':'ㄘ','ㆱ':'ㆰ','ㆢ':'ㆡ','ㄒ':'ㄙ'}
-def android(auto_entering=False):
+def android():
     pos={};lay={}
     xs4=[1.75,2.65,3.55,4.45,5.35]
     for r,row in enumerate(AND_ROWS):
@@ -31,7 +31,15 @@ def android(auto_entering=False):
             pos[cid]=(x,r*1.3);lay[u]=(cid,0)
     for u,b in AND_LONG.items():
         lay[u]=(lay[b][0],1)
-    if auto_entering:
-        for u,b in {'ㆴ':'ㄅ','ㆵ':'ㄉ','ㆻ':'ㄍ','ㆷ':'ㄏ','ㄐ':'ㄗ','ㄑ':'ㄘ','ㄒ':'ㄙ','ㆢ':'ㆡ'}.items(): lay[u]=(lay[b][0],0)
     pos['SP']=(6.7,4*1.3)
     return lay,pos
+# Taigi Keyboard's TPS auto-correct (docs/phonetics/tps-auto-correct-rules.md in the app's repository;
+# mobile since v3.4.6/3.4.7, desktop TPS since v3.7.0): after a vowel ㄅㄉㄍㄏ become ㆴㆵㆻㆷ and
+# ㄇㄋㄫ become ㆬㄣㆭ (ㄥ after ㄧ); before ㄧ/ㆪ, ㄗㄘㄙㆡ become ㄐㄑㄒㆢ.
+TK_AUTO={'ㆴ':'ㄅ','ㆵ':'ㄉ','ㆻ':'ㄍ','ㆷ':'ㄏ','ㄐ':'ㄗ','ㄑ':'ㄘ','ㄒ':'ㄙ','ㆢ':'ㆡ','ㆬ':'ㄇ','ㄣ':'ㄋ','ㆭ':'ㄫ','ㄥ':'ㄫ'}
+def tk_auto(lay):
+    """The user types the base letter whenever the dedicated one sits on a higher layer (Shift or long press)."""
+    lay=dict(lay)
+    for u,b in TK_AUTO.items():
+        if b in lay and (u not in lay or lay[b][1] < lay[u][1]): lay[u]=lay[b]
+    return lay

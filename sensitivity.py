@@ -24,7 +24,7 @@ def set_variant(v):
 if __name__ == '__main__':
     prop = json.load(open(OUT / 'layouts_proposed.json', encoding='utf-8'))
     rows = [('Wu Shou-Li (Taiwanese-dedicated)', layouts.WSL, dict(allo=True, precomp=True)),
-            ('Taigi Keyboard (Windows)', layouts.TKW, dict(allo=True, precomp=True)),
+            ('Taigi Keyboard (Windows)', layouts.tk_auto(layouts.TKW), dict(allo=True, precomp=True)),
             ('Layout A', full(prop['A']), {}), ('Layout B', full(prop['B']), {}),
             ('Layout C', full(prop['C']), {})]
     res = {}

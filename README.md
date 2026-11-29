@@ -29,15 +29,15 @@ Run the scripts in this order from the repository folder:
 
 The annealing optimizes a bigram approximation of the cost model; step 4 rescores every run with the full model and keeps the best one. The annealing uses fixed seeds, so steps 3 and 4 reproduce the layouts and scores in the paper exactly. Set the environment variable `ITERS=20000` for a quick test run of step 3.
 
-Expected output of step 4 (composite score: Taigi-TPS = 100, lower is better). Taigi-TPS is scored with its own entering key: the rime carrying the matching coda followed by the entering key (ㄤ + entering key for -ak, ㆰ for -ap, ㄢ for -at, the bare rime for -h), with tones 4 and 8 on the same key. The Mandarin-extended keyboard puts Taiwanese tones on F1–F9 and has no phone version, so only its desktop cost is reported (desktop index 122.2).
+Expected output of step 4 (composite score: Taigi-TPS = 100, lower is better). Taigi-TPS is scored with its own entering key: the rime carrying the matching coda followed by the entering key (ㄤ + entering key for -ak, ㆰ for -ap, ㄢ for -at, the bare rime for -h), with tones 4 and 8 on the same key. Taigi Keyboard is scored with its TPS auto-correct rules (`layouts.tk_auto`): after a vowel ㄅㄉㄍㄏ become ㆴㆵㆻㆷ and ㄇㄋㄫ become ㆬㄣㆭ (ㄥ after ㄧ), and before ㄧ/ㆪ ㄗㄘㄙㆡ become ㄐㄑㄒㆢ, so the user types the base letter whenever the dedicated one sits on the Shift layer or behind a long press. The Mandarin-extended keyboard puts Taiwanese tones on F1–F9 and has no phone version, so only its desktop cost is reported (desktop index 122.2).
 
 | Layout | Desktop cost | Phone (s/syllable) | Keys/syllable | Shift or long press | Composite |
 | --- | --- | --- | --- | --- | --- |
 | Taigi-TPS | 8.06 | 1.202 | 3.22 | 0.0% | 100.0 |
 | Wu Shou-Li (Taiwanese-dedicated) | 7.69 | 1.247 | 3.50 | 19.1% | 99.6 |
-| Taigi Keyboard (Windows) | 8.22 | 1.290 | 3.52 | 20.5% | 104.6 |
+| Taigi Keyboard (Windows) | 8.17 | 1.285 | 3.49 | 18.4% | 104.1 |
 | Wu Shou-Li (Mandarin-extended, desktop only) | 9.85 | — | 3.50 | 19.1% | — |
-| Taigi Keyboard (Android) | — | 1.396 | 3.74 | 36.7% | — |
+| Taigi Keyboard (Android) | — | 1.245 | 3.31 | 0.0% | — |
 | Layout A (Dachien-preserving) | 7.44 | 1.198 | 3.37 | 0.0% | 96.0 |
 | Layout B (hand-split) | 4.26 | 1.022 | 3.37 | 0.0% | 68.9 |
 | Layout C (structured hand-split) | 4.97 | 1.066 | 3.37 | 0.0% | 75.2 |
