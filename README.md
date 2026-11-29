@@ -62,7 +62,7 @@ Expected output of step 4 (composite score: Taigi-TPS = 100, lower is better). T
 | `input_rules.py` | Keys freed and syllables affected by each rule of the input logic |
 | `right_structure.py` | Exploratory: cost of the right-half rules of Layout C added one by one (`python right_structure.py`, then `python right_structure.py V3`; `out/right_structure.json`) |
 | `prefix_panel.py` | Key assignment of the prefix panel (merged first page: digit keys keep their digits, variants move down the column; keys of symbols a layout keeps on the main layer are left blank) |
-| `symbol_page.py` | First symbol page of each layout: TPS variants, digits and common full-width punctuation on the 41-key grid, with 【】〈〉＝ on the keys still unused; ［］／＿｜ go to a second page |
+| `symbol_page.py` | First symbol page of each layout: TPS variants, digits and common full-width punctuation on the 41-key grid, with 【】〈〉＝ on the keys still unused; the second page is left to input-method developers |
 | `figures_prefix.py`, `figures_prefix_panel.py`, `figures_symbol_page.py` | Figures of the prefix variants and of the prefix panel (`python figures_prefix_panel.py en merged`) |
 | `figures_*.py` | Keyboard figures (`python figures_proposed.py zh` for Chinese labels) |
 | `out/` | Results: proposed layouts, scores and figures |

@@ -10,11 +10,12 @@ The page uses the same 41-key grid as the main layer:
       3. stack the paired brackets in the centre: 《》 over 「」 over 『』
       4. the rest on the left half: 、 … ～ ‧
       5. 【】, 〈〉 and ＝ take the keys still unused, first the keys left blank by symbols the
-         layout keeps on the main layer (pairs on adjacent keys); what does not fit joins the
-         second page
+         layout keeps on the main layer (pairs on adjacent keys); what does not fit is left to
+         the second page
     If a preferred key is taken, the nearest free key (or adjacent free pair) is used.
-  * the remaining symbols ［］／＿｜ go to a second page: on the phone, for example, the page that
-    Google Gboard opens with its =\\< key; on the desktop, the second page of the panel.
+  * other symbols can go to a second page (on the phone, for example, the page that Google Gboard
+    opens with its =\\< key; on the desktop, the second page of the panel), whose design is left to
+    input-method developers.
 Usage: python symbol_page.py   (prints the pages; figures: python figures_symbol_page.py)"""
 import json
 from model import ROWS
@@ -32,7 +33,7 @@ SPARE_FILL = [('【', '】'), ('〈', '〉'), ('＝',)]
 # Author's adjustments (2026-11-29): where no two adjacent keys are free, 〈〉 take two keys of the
 # same row one key apart (G and J); in Layout C, ： first moves from J to P to free J.
 ADJUST = {'B-P': {'〈': 'g', '〉': 'j'}, 'C-P': {'：': 'p', '〈': 'g', '〉': 'j'}}
-SECOND = ['［', '］', '／', '＿', '｜']
+SECOND = []  # the second page is left to input-method developers
 
 def _candidates(pref, n, free):
     """Preferred keys first, then free keys (or adjacent free pairs) by distance from them."""
