@@ -5,6 +5,8 @@ import json, sys, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
+from matplotlib.offsetbox import OffsetImage, AnnotationBbox
+from config import ROOT
 plt.rcParams['font.family'] = ['Noto Sans CJK TC', 'DejaVu Sans']
 from model import ROWS
 from config import OUT
@@ -16,6 +18,15 @@ T = {'en': dict(nas='nas', names={'A-P': 'Layout A', 'B-P': 'Layout B', 'C-P': '
      'zh': dict(nas='鼻', names={'A-P': '方案甲', 'B-P': '方案乙', 'C-P': '方案丙'},
                 title='第一符號頁（{}；電腦 ‵ → 鍵；手機 ?123 → 鍵）',
                 note='紫＝方音符號；綠＝全形標點；黑＝數字；灰色小字＝主層符號；空白＝可再放其他符號')}[LANG]
+
+def _glyph(name):
+    import numpy as np
+    a = plt.imread(ROOT / 'assets' / 'glyphs' / f'{name}.png')
+    g = a[..., :3].mean(axis=2) if a.ndim == 3 else a
+    alpha = a[..., 3] * (1 - g) if a.ndim == 3 and a.shape[2] == 4 else 1 - g
+    rgba = np.zeros(g.shape + (4,)); rgba[..., :3] = (0x4a / 255, 0x2f / 255, 0x8f / 255); rgba[..., 3] = alpha
+    return rgba
+GLYPH = {n: _glyph(n) for n in ('dd', 'eer')}
 
 def key(ax, x, y, fc):
     ax.add_patch(FancyBboxPatch((x + .05, y + .05), .9, .9, boxstyle='round,pad=0.0,rounding_size=0.12', fc=fc, ec='#888', lw=.8))
@@ -33,7 +44,9 @@ def draw_on(ax, lay, title, name=None):
             ax.text(x + .13, y + .82, c.upper(), fontsize=8, color='#777', va='top')
             u = inv.get(c)
             if u: ax.text(x + .87, y + .12, T['nas'] if u == 'N' else u, fontsize=9, color='#999', ha='right', va='bottom')
-            if v: ax.text(x + .5, y + .45, v, fontsize=20 if v not in ('dd', 'eer') else 13, ha='center', va='center', color='#4a2f8f')
+            if v in GLYPH:   # not in Unicode: draw the glyph image, tinted like the other TPS symbols
+                ax.add_artist(AnnotationBbox(OffsetImage(GLYPH[v], zoom=0.11), (x + .5, y + .45), frameon=False))
+            elif v: ax.text(x + .5, y + .45, v, fontsize=20, ha='center', va='center', color='#4a2f8f')
             elif p: ax.text(x + .5, y + .45, p, fontsize=18 if len(p) == 1 else 14, ha='center', va='center', color='#1d6b2a')
             elif c.isdigit(): ax.text(x + .5, y + .45, c, fontsize=16, ha='center', va='center', color='#222')
     ax.set_title(title, fontsize=12)
