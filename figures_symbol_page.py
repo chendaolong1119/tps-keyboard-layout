@@ -1,5 +1,5 @@
-"""Draw the first symbol page (desktop ` then key; phone symbol key then key) for A-P, B-P, C-P,
-with the extra row used on the phone (second page on the desktop).
+"""Draw the first symbol page (desktop ` then key; phone ?123 key then key) for A-P, B-P, C-P,
+with the symbols of the second page below it.
 Usage: python figures_symbol_page.py [en|zh]"""
 import json, sys, matplotlib
 matplotlib.use('Agg')
@@ -8,22 +8,22 @@ from matplotlib.patches import FancyBboxPatch
 plt.rcParams['font.family'] = ['Noto Sans CJK TC', 'DejaVu Sans']
 from model import ROWS
 from config import OUT
-from symbol_page import page, SECOND
+from symbol_page import page
 LANG = sys.argv[1] if len(sys.argv) > 1 else 'en'
-T = {'en': dict(nas='nas', names={'A-P': 'Layout A-P', 'B-P': 'Layout B-P', 'C-P': 'Layout C-P'},
-                title='{}: first symbol page (desktop ` → key; phone symbol key → key)',
-                extra='Extra row: fifth row on the phone, second page on the desktop',
+T = {'en': dict(nas='nas', names={'A-P': 'Layout A', 'B-P': 'Layout B', 'C-P': 'Layout C'},
+                title='First symbol page ({}; desktop ` → key; phone ?123 → key)',
+                extra='Second page: on the phone, e.g. Google Gboard\'s =\\< page; on the desktop, the second page of the panel',
                 note='Purple: TPS symbol;  green: full-width punctuation;  black: digit;  small grey: main-layer symbol;  blank: spare'),
-     'zh': dict(nas='鼻', names={'A-P': '方案甲-P', 'B-P': '方案乙-P', 'C-P': '方案丙-P'},
-                title='{}：符號第一頁（電腦 ‵ → 鍵；手機 符號鍵 → 鍵）',
-                extra='延伸列：手機第 5 列；電腦第 2 頁',
+     'zh': dict(nas='鼻', names={'A-P': '方案甲', 'B-P': '方案乙', 'C-P': '方案丙'},
+                title='第一符號頁（{}；電腦 ‵ → 鍵；手機 ?123 → 鍵）',
+                extra='第二符號頁：手機如 Google Gboard 的 =\\< 頁；電腦為面板第二頁',
                 note='紫＝方音符號；綠＝全形標點；黑＝數字；灰色小字＝主層符號；空白＝可再放其他符號')}[LANG]
 
 def key(ax, x, y, fc):
     ax.add_patch(FancyBboxPatch((x + .05, y + .05), .9, .9, boxstyle='round,pad=0.0,rounding_size=0.12', fc=fc, ec='#888', lw=.8))
 
 def draw(lay, fn, name):
-    tps, punct, spare = page(lay)
+    tps, punct, spare, second = page(lay)
     inv = {c: u for u, c in lay.items()}
     fig, ax = plt.subplots(figsize=(11.5, 6.4)); ax.set_xlim(-0.1, 11.3); ax.set_ylim(-1.9, 5.2); ax.axis('off')
     offs = [0, 0.5, 0.75, 1.25]
@@ -39,7 +39,7 @@ def draw(lay, fn, name):
             elif p: ax.text(x + .5, y + .45, p, fontsize=18 if len(p) == 1 else 14, ha='center', va='center', color='#1d6b2a')
             elif c.isdigit(): ax.text(x + .5, y + .45, c, fontsize=16, ha='center', va='center', color='#222')
     ax.text(0.05, -0.35, T['extra'], fontsize=10, va='center', color='#555')
-    for i, s in enumerate(SECOND):
+    for i, s in enumerate(second):
         key(ax, 0.5 + i, -1.6, '#e3f0e3')
         ax.text(1.0 + i, -1.15, s, fontsize=16, ha='center', va='center', color='#1d6b2a')
     ax.plot([-0.05, 11.25], [-0.05, -0.05], color='#bbb', lw=0.8, ls='--')
