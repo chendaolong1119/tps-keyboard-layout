@@ -33,6 +33,9 @@ SPARE_FILL = [('【', '】'), ('〈', '〉'), ('＝',)]
 # Author's adjustments (2026-11-29): where no two adjacent keys are free, 〈〉 take two keys of the
 # same row one key apart (G and J); in Layout C, ： first moves from J to P to free J.
 ADJUST = {'B-P': {'〈': 'g', '〉': 'j'}, 'C-P': {'：': 'p', '〈': 'g', '〉': 'j'}}
+# Layout C: eer and ㄛ would take the comma and slash keys, which keep ， and ？ (rule 1); they move to
+# the keys that the punctuation would otherwise have taken (M and L).
+TPS_ADJUST = {'C-P': {'eer': 'm', 'ㄛ': 'l'}}
 SECOND = []  # the second page is left to input-method developers
 
 def _candidates(pref, n, free):
@@ -57,7 +60,9 @@ def blank_keys(lay):
     return {std[v] for v in kept}
 
 def page(lay, name=None):
-    tps = {k: v for v, k in panel(lay, ['ㄫ'], True).items()}
+    pos = dict(panel(lay, ['ㄫ'], True), **TPS_ADJUST.get(name, {}))
+    tps = {k: v for v, k in pos.items()}
+    assert len(tps) == len(pos), (name, pos)
     blank = blank_keys(lay)
     free = {c for r in ROWS for c in r} - DIGITS - set(tps) - blank
     punct = {}
