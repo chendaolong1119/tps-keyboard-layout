@@ -22,8 +22,8 @@ T = {'en': dict(nas='nas', names={'A-P': 'Layout A', 'B-P': 'Layout B', 'C-P': '
 def key(ax, x, y, fc):
     ax.add_patch(FancyBboxPatch((x + .05, y + .05), .9, .9, boxstyle='round,pad=0.0,rounding_size=0.12', fc=fc, ec='#888', lw=.8))
 
-def draw_on(ax, lay, title):
-    tps, punct, spare, second = page(lay)
+def draw_on(ax, lay, title, name=None):
+    tps, punct, spare, second = page(lay, name)
     inv = {c: u for u, c in lay.items()}
     ax.set_xlim(-0.1, 11.3); ax.set_ylim(-1.9, 5.2); ax.axis('off')
     offs = [0, 0.5, 0.75, 1.25]
@@ -47,7 +47,7 @@ def draw_on(ax, lay, title):
 
 def draw(lay, fn, name):
     fig, ax = plt.subplots(figsize=(11.5, 6.4))
-    draw_on(ax, lay, T['title'].format(T['names'][name]))
+    draw_on(ax, lay, T['title'].format(T['names'][name]), name)
     fig.text(0.5, 0.01, T['note'], fontsize=9, ha='center', color='#555')
     fig.savefig(fn, dpi=160, bbox_inches='tight'); plt.close(fig)
 
@@ -55,7 +55,7 @@ def draw_all(var, fn):
     """The three first symbol pages in one figure, (a) Layout A, (b) Layout B, (c) Layout C."""
     fig, axes = plt.subplots(3, 1, figsize=(11.5, 19.2))
     for ax, m, tag in zip(axes, ('A-P', 'B-P', 'C-P'), 'abc'):
-        draw_on(ax, var[m], f"({tag}) " + T['title'].format(T['names'][m]))
+        draw_on(ax, var[m], f"({tag}) " + T['title'].format(T['names'][m]), m)
     fig.text(0.5, 0.005, T['note'], fontsize=10, ha='center', color='#555')
     fig.tight_layout(rect=(0, 0.015, 1, 1))
     fig.savefig(fn, dpi=150, bbox_inches='tight'); plt.close(fig)

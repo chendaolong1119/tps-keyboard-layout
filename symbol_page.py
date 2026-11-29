@@ -29,6 +29,9 @@ ITEMS = [  # (symbols, preferred key tuples)
     (('、',), [('a',)]), (('…',), [('z',)]), (('～',), [('x',)]), (('‧',), [('c',)]),
 ]
 SPARE_FILL = [('【', '】'), ('〈', '〉'), ('＝',)]
+# Author's adjustments (2026-11-29): where no two adjacent keys are free, 〈〉 take two keys of the
+# same row one key apart (G and J); in Layout C, ： first moves from J to P to free J.
+ADJUST = {'B-P': {'〈': 'g', '〉': 'j'}, 'C-P': {'：': 'p', '〈': 'g', '〉': 'j'}}
 SECOND = ['［', '］', '／', '＿', '｜']
 
 def _candidates(pref, n, free):
@@ -52,7 +55,7 @@ def blank_keys(lay):
     std = _panel({u: c for u, c in lay.items() if u not in kept}, vs, True, set())
     return {std[v] for v in kept}
 
-def page(lay):
+def page(lay, name=None):
     tps = {k: v for v, k in panel(lay, ['ㄫ'], True).items()}
     blank = blank_keys(lay)
     free = {c for r in ROWS for c in r} - DIGITS - set(tps) - blank
@@ -69,10 +72,17 @@ def page(lay):
         if not seqs: second = list(syms) + second; continue
         k = min(seqs)[3]
         for s, c in zip(syms, k): punct[c] = s; pool.discard(c)
+    for sym, c in ADJUST.get(name, {}).items():
+        punct = {k: v for k, v in punct.items() if v != sym}
+        assert c not in tps and punct.get(c) in (None, *ADJUST[name]), (name, sym, c)
+        punct[c] = sym
+        second = [x for x in second if x != sym]
+    used = set(tps) | set(punct) | DIGITS
+    pool = {c for r in ROWS for c in r} - used
     return tps, punct, sorted(pool, key=lambda c: POS[c]), second
 
 if __name__ == '__main__':
     var = json.load(open(OUT / 'prefix_variants.json', encoding='utf-8'))
     for m in ('A-P', 'B-P', 'C-P'):
-        tps, punct, spare, second = page(var[m])
+        tps, punct, spare, second = page(var[m], m)
         print(m, 'TPS', tps); print('   punct', punct); print('   spare', spare); print('   second page', second)
