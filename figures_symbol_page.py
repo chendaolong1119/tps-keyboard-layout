@@ -1,5 +1,5 @@
 """Draw the first symbol page (desktop ` then key; phone ?123 key then key) for A-P, B-P, C-P,
-with the symbols of the second page below it.
+with the symbols of the second page below it, and all three in one figure (symbols_all).
 Usage: python figures_symbol_page.py [en|zh]"""
 import json, sys, matplotlib
 matplotlib.use('Agg')
@@ -22,10 +22,10 @@ T = {'en': dict(nas='nas', names={'A-P': 'Layout A', 'B-P': 'Layout B', 'C-P': '
 def key(ax, x, y, fc):
     ax.add_patch(FancyBboxPatch((x + .05, y + .05), .9, .9, boxstyle='round,pad=0.0,rounding_size=0.12', fc=fc, ec='#888', lw=.8))
 
-def draw(lay, fn, name):
+def draw_on(ax, lay, title):
     tps, punct, spare, second = page(lay)
     inv = {c: u for u, c in lay.items()}
-    fig, ax = plt.subplots(figsize=(11.5, 6.4)); ax.set_xlim(-0.1, 11.3); ax.set_ylim(-1.9, 5.2); ax.axis('off')
+    ax.set_xlim(-0.1, 11.3); ax.set_ylim(-1.9, 5.2); ax.axis('off')
     offs = [0, 0.5, 0.75, 1.25]
     for ri, r in enumerate(ROWS):
         for i, c in enumerate(r):
@@ -43,11 +43,25 @@ def draw(lay, fn, name):
         key(ax, 0.5 + i, -1.6, '#e3f0e3')
         ax.text(1.0 + i, -1.15, s, fontsize=16, ha='center', va='center', color='#1d6b2a')
     ax.plot([-0.05, 11.25], [-0.05, -0.05], color='#bbb', lw=0.8, ls='--')
-    ax.set_title(T['title'].format(T['names'][name]), fontsize=12)
+    ax.set_title(title, fontsize=12)
+
+def draw(lay, fn, name):
+    fig, ax = plt.subplots(figsize=(11.5, 6.4))
+    draw_on(ax, lay, T['title'].format(T['names'][name]))
     fig.text(0.5, 0.01, T['note'], fontsize=9, ha='center', color='#555')
     fig.savefig(fn, dpi=160, bbox_inches='tight'); plt.close(fig)
+
+def draw_all(var, fn):
+    """The three first symbol pages in one figure, (a) Layout A, (b) Layout B, (c) Layout C."""
+    fig, axes = plt.subplots(3, 1, figsize=(11.5, 19.2))
+    for ax, m, tag in zip(axes, ('A-P', 'B-P', 'C-P'), 'abc'):
+        draw_on(ax, var[m], f"({tag}) " + T['title'].format(T['names'][m]))
+    fig.text(0.5, 0.005, T['note'], fontsize=10, ha='center', color='#555')
+    fig.tight_layout(rect=(0, 0.015, 1, 1))
+    fig.savefig(fn, dpi=150, bbox_inches='tight'); plt.close(fig)
 
 if __name__ == '__main__':
     var = json.load(open(OUT / 'prefix_variants.json', encoding='utf-8'))
     for m in ('A-P', 'B-P', 'C-P'):
         draw(var[m], OUT / 'figures' / f"symbols_{m.replace('-', '_')}{'' if LANG == 'en' else '_zh'}.png", m)
+    draw_all(var, OUT / 'figures' / f"symbols_all{'' if LANG == 'en' else '_zh'}.png")
